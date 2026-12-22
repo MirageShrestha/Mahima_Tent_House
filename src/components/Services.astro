@@ -7,6 +7,7 @@ import {
   Theater,
   Flower2,
   CookingPot,
+  ArrowRight,
 } from "lucide-astro";
 import { marquee } from "../data/photos";
 import type { Locale } from "../data/i18n";
@@ -62,13 +63,16 @@ const icons = {
       {t.services.map(([name, description], index) => {
         const Icon = icons[iconNames[index]];
         return (
-          <article class="service-item">
+          <a class="service-item" href="#contact" data-service={name}>
             <Icon size={30} stroke-width={1.25} />
             <div>
-              <h3>{name}</h3>
+              <h3>
+                {name}
+                <ArrowRight size={18} />
+              </h3>
               <p>{description}</p>
             </div>
-          </article>
+          </a>
         );
       })}
     </div>

@@ -1,6 +1,12 @@
 ---
 import { Image, getImage } from "astro:assets";
-import { Phone, MessageCircle, ArrowDown, ArrowUpRight } from "lucide-astro";
+import {
+  Phone,
+  MessageCircle,
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+} from "lucide-astro";
 import Header from "../components/Header.astro";
 import Services from "../components/Services.astro";
 import Gallery from "../components/Gallery.astro";
@@ -10,7 +16,7 @@ import Footer from "../components/Footer.astro";
 import Contact from "../components/Contact.astro";
 import ParallaxBand from "../components/ParallaxBand.astro";
 import Motion from "../components/Motion.astro";
-import { business } from "../data/business";
+import { business, whatsappLink } from "../data/business";
 import type { Locale } from "../data/i18n";
 import { translations } from "../data/i18n";
 import { hero, founder, banquet } from "../data/photos";
@@ -110,11 +116,14 @@ const schema = {
           <h1 id="hero-title">{t.hero.title}</h1>
           <p class="hero-description">{t.hero.description}</p>
           <div class="button-row">
-            <a href={business.telephone} class="button button-light">
-              <Phone size={17} />
-              {t.actions.call}
+            <a href="#contact" class="button button-light">
+              {t.actions.plan}
+              <ArrowRight size={17} />
             </a>
-            <a href={business.whatsapp} class="button button-glass">
+            <a
+              href={whatsappLink(t.contact.whatsappGreeting)}
+              class="button button-glass"
+            >
               <MessageCircle size={18} />
               {t.actions.whatsapp}
             </a>
@@ -190,7 +199,7 @@ const schema = {
         <Phone size={18} />
         {t.actions.call}
       </a>
-      <a href={business.whatsapp}>
+      <a href={whatsappLink(t.contact.whatsappGreeting)}>
         <MessageCircle size={18} />
         {t.actions.whatsapp}
       </a>

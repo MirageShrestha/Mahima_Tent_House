@@ -122,6 +122,23 @@ const fullImages = await Promise.all(
     if (event.key === "ArrowLeft") show(current - 1);
     if (event.key === "ArrowRight") show(current + 1);
   });
+  // Swipe between photos; ignore pinches and mostly vertical movement.
+  let start: Touch | null = null;
+  image?.addEventListener(
+    "touchstart",
+    (event) => {
+      start = event.touches.length === 1 ? event.touches[0] : null;
+    },
+    { passive: true },
+  );
+  image?.addEventListener("touchend", (event) => {
+    if (!start || event.touches.length) return;
+    const across = event.changedTouches[0].clientX - start.clientX;
+    const down = event.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (Math.abs(across) > 45 && Math.abs(across) > Math.abs(down) * 1.5)
+      show(current + (across < 0 ? 1 : -1));
+  });
   dialog
     ?.querySelector("button")
     ?.addEventListener("click", () => dialog.close());

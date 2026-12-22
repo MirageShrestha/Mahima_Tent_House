@@ -10,10 +10,7 @@
   );
 
   root.classList.add("motion-ready");
-  revealTargets.forEach((element, index) => {
-    element.classList.add("reveal");
-    element.style.setProperty("--reveal-delay", `${(index % 3) * 90}ms`);
-  });
+  revealTargets.forEach((element) => element.classList.add("reveal"));
 
   if (reduceMotion.matches) {
     revealTargets.forEach((element) => element.classList.add("is-visible"));
@@ -26,7 +23,7 @@
           observer.unobserve(entry.target);
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -45px" },
+      { rootMargin: "0px 0px -20px" },
     );
     revealTargets.forEach((element) => observer.observe(element));
   }

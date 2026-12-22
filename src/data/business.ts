@@ -11,6 +11,9 @@ export const business = {
   description:
     "Tents, stages, seating, decorations and catering equipment for your next gathering. Built and personally led by Raj Kumar Shrestha, with more than three decades of hands-on experience.",
 };
+// Opens WhatsApp with a greeting already typed, so nobody faces an empty chat.
+export const whatsappLink = (greeting: string) =>
+  `${business.whatsapp}?text=${encodeURIComponent(greeting)}`;
 export const navigation = ["Home", "Services", "Gallery", "About", "Contact"];
 export const services = [
   {

@@ -1,6 +1,6 @@
 ---
 import { ArrowUp, MapPin, MessageCircle, Phone, Tent } from "lucide-astro";
-import { business } from "../data/business";
+import { business, whatsappLink } from "../data/business";
 import type { Locale } from "../data/i18n";
 import { translations } from "../data/i18n";
 interface Props {
@@ -26,7 +26,10 @@ const label = (id: string) => t.navigation.find(([key]) => key === id)?.[1];
           <Phone size={17} />
           {t.actions.call}
         </a>
-        <a class="button button-glass" href={business.whatsapp}>
+        <a
+          class="button button-glass"
+          href={whatsappLink(t.contact.whatsappGreeting)}
+        >
           <MessageCircle size={18} />
           {t.actions.whatsapp}
         </a>

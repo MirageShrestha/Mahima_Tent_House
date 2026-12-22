@@ -1,6 +1,6 @@
 ---
 import { Phone, MessageCircle, MapPin, ArrowUpRight } from "lucide-astro";
-import { business } from "../data/business";
+import { business, whatsappLink } from "../data/business";
 import type { Locale } from "../data/i18n";
 import { translations } from "../data/i18n";
 interface Props {
@@ -32,7 +32,10 @@ const t = translations[locale];
           <Phone size={17} />
           {t.actions.call}
         </a>
-        <a class="button button-outline" href={business.whatsapp}>
+        <a
+          class="button button-outline"
+          href={whatsappLink(t.contact.whatsappGreeting)}
+        >
           <MessageCircle size={18} />
           {t.actions.whatsapp}
         </a>
@@ -49,6 +52,7 @@ const t = translations[locale];
       data-label-phone={t.contact.fields.phone}
       data-label-occasion={t.contact.fields.occasion}
       data-label-date={t.contact.fields.date}
+      data-label-guests={t.contact.fields.guests}
       data-label-location={t.contact.fields.location}
       data-label-services={t.contact.fields.services}
       data-label-message={t.contact.fields.message}
@@ -59,11 +63,11 @@ const t = translations[locale];
       <p class="form-intro">{t.contact.formIntro}</p>
       <div class="form-grid">
         <label>
-          {t.contact.name} <span>({t.contact.required})</span>
+          {t.contact.name}
           <input name="name" autocomplete="name" required maxlength="100" />
         </label>
         <label>
-          {t.contact.phone} <span>({t.contact.required})</span>
+          {t.contact.phone}
           <input
             name="phone"
             type="tel"
@@ -89,7 +93,17 @@ const t = translations[locale];
           <input name="date" type="date" />
         </label>
         <label>
-          {t.contact.eventLocation} <span>({t.contact.required})</span>
+          {t.contact.guests} <span>({t.contact.optional})</span>
+          <input
+            name="guests"
+            type="number"
+            inputmode="numeric"
+            min="1"
+            max="100000"
+          />
+        </label>
+        <label class="form-wide">
+          {t.contact.eventLocation}
           <input name="location" autocomplete="off" required maxlength="200" />
         </label>
       </div>
@@ -119,7 +133,9 @@ const t = translations[locale];
       <noscript>
         <p>
           {t.contact.noScriptBefore}{" "}
-          <a href={business.whatsapp}>{t.contact.noScriptLink}</a>{" "}
+          <a href={whatsappLink(t.contact.whatsappGreeting)}>
+            {t.contact.noScriptLink}
+          </a>{" "}
           {t.contact.noScriptAfter} {business.phone}.
         </p>
       </noscript>
@@ -143,6 +159,18 @@ const t = translations[locale];
         const select = form?.querySelector<HTMLSelectElement>("select");
         if (select) select.value = card.dataset.occasion!;
       }),
+    );
+  // A service link ticks its box, keeping anything already chosen.
+  document
+    .querySelectorAll<HTMLAnchorElement>("[data-service]")
+    .forEach((link) =>
+      link.addEventListener("click", () =>
+        form
+          ?.querySelectorAll<HTMLInputElement>('input[name="services"]')
+          .forEach((box) => {
+            if (box.value === link.dataset.service) box.checked = true;
+          }),
+      ),
     );
   form?.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -171,6 +199,7 @@ const t = translations[locale];
       `${form.dataset.labelOccasion}: ${data.get("occasion") || form.dataset.undecided}`,
       `${form.dataset.labelDate}: ${data.get("date") || form.dataset.undecided}`,
       `${form.dataset.labelLocation}: ${location}`,
+      `${form.dataset.labelGuests}: ${data.get("guests") || form.dataset.undecided}`,
       `${form.dataset.labelServices}: ${chosen.join(", ")}`,
       `${form.dataset.labelMessage}: ${String(data.get("message") || "").trim() || form.dataset.none}`,
     ].join("\n");

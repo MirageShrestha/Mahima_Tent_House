@@ -81,6 +81,9 @@ const languageHref = locale === "en" ? "/ne/" : "/";
   nav
     ?.querySelectorAll("a")
     .forEach((link) => link.addEventListener("click", closeMenu));
+  document.addEventListener("click", (event) => {
+    if (!header?.contains(event.target as Node)) closeMenu();
+  });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       closeMenu();

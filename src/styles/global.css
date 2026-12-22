@@ -205,6 +205,7 @@ textarea:focus-visible {
 .header-inner nav {
   display: flex;
   gap: 27px;
+  margin-left: 32px;
   font-size: 0.875rem;
 }
 .header-inner nav a {
@@ -235,10 +236,18 @@ textarea:focus-visible {
   gap: 8px;
   align-items: center;
   font-size: 0.875rem;
-  color: var(--burgundy);
+  color: var(--white);
+  background: var(--burgundy);
+  padding: 11px 18px;
+  border-radius: 2px;
   font-weight: 600;
+  transition: background 0.2s;
+}
+.header-phone:hover {
+  background: #4f1420;
 }
 .language-switch {
+  margin-left: auto;
   border: 1px solid #cbbdb2;
   color: var(--burgundy);
   font-size: 0.8125rem;
@@ -283,9 +292,9 @@ textarea:focus-visible {
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(27, 12, 14, 0.87),
-    rgba(33, 15, 17, 0.6) 48%,
-    rgba(25, 13, 13, 0.15)
+    rgba(27, 12, 14, 0.84),
+    rgba(33, 15, 17, 0.52) 45%,
+    rgba(25, 13, 13, 0) 80%
   );
   z-index: -2;
 }
@@ -303,8 +312,7 @@ textarea:focus-visible {
   position: relative;
 }
 .hero-content > * {
-  opacity: 0;
-  animation: hero-content-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: hero-content-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .hero-content > :nth-child(1) {
   animation-delay: 0.08s;
@@ -494,7 +502,23 @@ textarea:focus-visible {
   color: var(--burgundy);
   margin-bottom: 18px;
 }
+.service-item > div {
+  transition: translate 0.3s var(--ease);
+}
+.service-item:hover > div {
+  translate: 6px 0;
+}
+.service-item:hover h3 {
+  color: var(--burgundy);
+}
+.service-item h3 svg {
+  margin: 0;
+  opacity: 0.55;
+}
 .service-item h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 1.25rem;
   margin-bottom: 8px;
 }
@@ -1111,23 +1135,17 @@ dialog p {
   overflow: hidden;
 }
 .motion-ready .reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition:
-    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  transform: translateY(36px);
+  transition: transform 0.7s var(--ease);
 }
 .motion-ready .reveal.is-visible {
-  opacity: 1;
   transform: translateY(0);
 }
 @keyframes hero-content-in {
   from {
-    opacity: 0;
     transform: translateY(24px);
   }
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
@@ -1233,6 +1251,7 @@ dialog p {
   }
   .header-inner nav {
     display: none;
+    margin-left: 0;
     position: absolute;
     top: 76px;
     left: 0;
@@ -1252,18 +1271,12 @@ dialog p {
   .header-inner nav a {
     padding: 12px;
   }
-  .hero {
-    min-height: 640px;
-  }
-  .hero-content {
-    padding-block: 60px;
-  }
   .hero h1 {
     font-size: 2.9rem;
     max-width: 500px;
   }
   .hero-shade {
-    background: linear-gradient(90deg, #1b0c0ed9, #210f11a6);
+    background: linear-gradient(#1b0c0e8c, #1b0c0eb3 40%, #1b0c0ee6);
   }
   .hero-description {
     max-width: 430px;
@@ -1309,18 +1322,31 @@ dialog p {
     grid-template-columns: 1fr;
     margin-top: 32px;
   }
-  .service-item {
-    padding-block: 24px;
+  .steps li {
+    display: grid;
+    grid-template-columns: 56px 1fr;
   }
-  .parallax-band {
-    min-height: 80svh;
+  .steps li > span {
+    grid-row: span 2;
+  }
+  .steps h3 {
+    margin-top: 0;
   }
   .band-content {
     padding-block: 90px 56px;
     translate: 0 calc(var(--offset, 0) * 48px);
   }
   .gallery-grid {
-    gap: 28px 16px;
+    gap: 24px 12px;
+  }
+  .gallery-grid figure:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+  .gallery-grid figure:not(:nth-child(3n + 1)) .gallery-image {
+    aspect-ratio: 1;
+  }
+  .gallery-grid h3 {
+    font-size: 1rem;
   }
   .about-grid {
     grid-template-columns: 1fr;
@@ -1388,26 +1414,24 @@ dialog p {
   .hero h1 {
     font-size: 2.55rem;
   }
-  .hero {
-    min-height: 650px;
-  }
   .button {
     padding-inline: 17px;
   }
-  .gallery-grid {
-    grid-template-columns: 1fr;
-  }
+  /* Only date and guests are short enough to share a row. */
   .form-grid {
-    grid-template-columns: 1fr;
+    gap: 18px 12px;
+  }
+  .form-grid label {
+    align-self: end;
+  }
+  .form-grid label:nth-child(-n + 2) {
+    grid-column: 1 / -1;
   }
   .inquiry-form {
     padding: 23px 18px;
   }
   .checkbox-grid {
     gap: 12px 8px;
-  }
-  .checkbox-grid label {
-    font-size: 0.8125rem;
   }
   .services-list {
     grid-template-columns: 1fr;
@@ -1420,11 +1444,151 @@ dialog p {
   .trust-inner strong {
     font-size: 1rem;
   }
-  .trust-inner span {
-    font-size: 0.75rem;
-  }
   .contact-number {
     font-size: 1.6rem;
+  }
+}
+/* Phones: larger touch targets, less scrolling, one clear action per screen. */
+@media (max-width: 700px) {
+  input:not([type="checkbox"]),
+  select,
+  textarea {
+    /* Below 16px, iPhones zoom the page when a field is tapped. */
+    font-size: 1rem;
+    min-height: 50px;
+  }
+  .inquiry-form label,
+  legend {
+    font-size: 0.9375rem;
+  }
+  .inquiry-form label > span,
+  legend span {
+    font-size: 0.8125rem;
+  }
+  .inquiry-form .checkbox-grid label {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    min-height: 52px;
+  }
+  .checkbox-grid input {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+  .submit-button {
+    min-height: 54px;
+    font-size: 1rem;
+  }
+  .brand {
+    min-height: 44px;
+  }
+  .menu-toggle,
+  .language-switch {
+    align-items: center;
+    justify-content: center;
+    min-width: 46px;
+    min-height: 46px;
+  }
+  .language-switch {
+    display: flex;
+    padding-inline: 12px;
+  }
+  .header-inner nav {
+    padding: 8px 18px 18px;
+    max-height: calc(100dvh - 124px);
+    overflow-y: auto;
+    box-shadow: 0 24px 40px rgba(46, 23, 26, 0.16);
+  }
+  .header-inner nav a {
+    display: flex;
+    align-items: center;
+    min-height: 54px;
+    padding: 0 4px;
+    font-size: 1.125rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner nav a:last-child {
+    border-bottom: 0;
+  }
+  .header-inner nav a::after {
+    display: none;
+  }
+  .header-inner nav a.is-current {
+    font-weight: 600;
+  }
+  /* The bar at the bottom already offers calling and WhatsApp. */
+  .hero .button-glass,
+  .contact-copy .button-row {
+    display: none;
+  }
+  .hero {
+    min-height: clamp(520px, calc(100svh - 132px), 720px);
+  }
+  .hero-content {
+    padding-block: 40px 28px;
+  }
+  .hero .button-row {
+    margin-top: 26px;
+  }
+  .hero .button {
+    width: 100%;
+    min-height: 54px;
+    font-size: 1rem;
+  }
+  .hero-explore {
+    min-height: 44px;
+    margin-top: 14px;
+    font-size: 0.9375rem;
+  }
+  .trust-inner span {
+    font-size: 0.8125rem;
+  }
+  .service-item {
+    padding-block: 18px;
+  }
+  .service-item h3 {
+    font-size: 1.125rem;
+    margin-bottom: 4px;
+  }
+  .service-item h3 svg {
+    margin-left: auto;
+  }
+  .parallax-band {
+    min-height: 58svh;
+  }
+  .portrait-photo {
+    aspect-ratio: 1;
+  }
+  .text-link {
+    min-height: 44px;
+    font-size: 1rem;
+  }
+  .contact-number {
+    margin-top: 20px;
+  }
+  .site-footer li a,
+  .footer-contact li {
+    min-height: 44px;
+  }
+  .mobile-contact a {
+    min-height: 58px;
+    font-size: 0.9375rem;
+  }
+  /* Give the keyboard and the form the whole screen while typing. */
+  body:has(.inquiry-form :is(input:not([type="checkbox"]), textarea):focus)
+    .mobile-contact {
+    display: none;
+  }
+  dialog {
+    width: 100vw;
+    max-width: none;
+    padding: 58px 12px 20px;
+  }
+  dialog img {
+    touch-action: pan-y pinch-zoom;
+  }
+  .dialog-close {
+    padding: 11px;
   }
 }
 @media (hover: none) {
@@ -1447,9 +1611,7 @@ dialog p {
     transition: none !important;
     animation: none !important;
   }
-  .hero-content > *,
   .motion-ready .reveal {
-    opacity: 1;
     transform: none;
   }
 }
