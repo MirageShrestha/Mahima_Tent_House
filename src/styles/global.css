@@ -546,11 +546,12 @@ textarea:focus-visible {
   font-size: clamp(2rem, 5.2vw, 4.5rem);
   line-height: 1.15;
 }
+/* Words slide in, then stay put: past centre they would cross over. */
 .occasions li {
-  translate: calc(var(--offset, 0) * -45vw) 0;
+  translate: calc(max(0, var(--offset, 0)) * -45vw) 0;
 }
 .occasions li:nth-child(even) {
-  translate: calc(var(--offset, 0) * 45vw) 0;
+  translate: calc(max(0, var(--offset, 0)) * 45vw) 0;
 }
 .band-photo > img {
   scale: calc(1.08 + var(--offset, 0) * 0.08);
