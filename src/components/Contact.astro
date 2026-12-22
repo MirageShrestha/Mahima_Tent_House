@@ -1,0 +1,153 @@
+---
+import { Phone, MessageCircle, MapPin, ArrowUpRight } from "lucide-astro";
+import { business } from "../data/business";
+import type { Locale } from "../data/i18n";
+import { translations } from "../data/i18n";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = translations[locale];
+---
+
+<section
+  class="section contact-section"
+  id="contact"
+  aria-labelledby="contact-title"
+>
+  <div class="container contact-grid">
+    <div class="contact-copy">
+      <p class="eyebrow">{t.contact.eyebrow}</p>
+      <h2 id="contact-title">{t.contact.title}</h2>
+      <p>{t.contact.description}</p>
+      <a class="contact-number" href={business.telephone}>
+        {business.phone}
+      </a>
+      <p class="location">
+        <MapPin size={18} />
+        {t.contact.location}
+      </p>
+      <div class="button-row">
+        <a class="button button-primary" href={business.telephone}>
+          <Phone size={17} />
+          {t.actions.call}
+        </a>
+        <a class="button button-outline" href={business.whatsapp}>
+          <MessageCircle size={18} />
+          {t.actions.whatsapp}
+        </a>
+      </div>
+    </div>
+    <form
+      id="inquiry-form"
+      class="inquiry-form"
+      data-whatsapp={business.whatsapp}
+      data-invalid={t.contact.invalid}
+      data-no-service={t.contact.noService}
+      data-greeting={t.contact.whatsappGreeting}
+      data-label-name={t.contact.fields.name}
+      data-label-phone={t.contact.fields.phone}
+      data-label-date={t.contact.fields.date}
+      data-label-location={t.contact.fields.location}
+      data-label-services={t.contact.fields.services}
+      data-label-message={t.contact.fields.message}
+      data-undecided={t.contact.fields.undecided}
+      data-none={t.contact.fields.none}
+    >
+      <h3>{t.contact.formTitle}</h3>
+      <p class="form-intro">{t.contact.formIntro}</p>
+      <div class="form-grid">
+        <label>
+          {t.contact.name} <span>({t.contact.required})</span>
+          <input name="name" autocomplete="name" required maxlength="100" />
+        </label>
+        <label>
+          {t.contact.phone} <span>({t.contact.required})</span>
+          <input
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            required
+            pattern="[+0-9() .\-]{7,25}"
+            title={t.contact.invalid}
+            maxlength="25"
+          />
+        </label>
+        <label>
+          {t.contact.date} <span>({t.contact.optional})</span>
+          <input name="date" type="date" />
+        </label>
+        <label>
+          {t.contact.eventLocation} <span>({t.contact.required})</span>
+          <input name="location" autocomplete="off" required maxlength="200" />
+        </label>
+      </div>
+      <fieldset>
+        <legend>
+          {t.contact.serviceLegend} <span>({t.contact.chooseOne})</span>
+        </legend>
+        <div class="checkbox-grid">
+          {t.services.map(([name]) => (
+            <label>
+              <input type="checkbox" name="services" value={name} />
+              {name}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <label>
+        {t.contact.message} <span>({t.contact.optional})</span>
+        <textarea name="message" rows="3" maxlength="1500"></textarea>
+      </label>
+      <p id="form-error" class="form-error" role="alert"></p>
+      <button class="button button-primary submit-button" type="submit">
+        <MessageCircle size={18} />
+        {t.contact.submit}
+        <ArrowUpRight size={17} />
+      </button>
+      <noscript>
+        <p>
+          {t.contact.noScriptBefore}{" "}
+          <a href={business.whatsapp}>{t.contact.noScriptLink}</a>{" "}
+          {t.contact.noScriptAfter} {business.phone}.
+        </p>
+      </noscript>
+    </form>
+  </div>
+</section>
+<script>
+  const form = document.querySelector<HTMLFormElement>("#inquiry-form");
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const error = document.querySelector<HTMLElement>("#form-error")!;
+    const chosen = data.getAll("services").map(String);
+    const name = String(data.get("name") || "").trim();
+    const location = String(data.get("location") || "").trim();
+    const phone = String(data.get("phone") || "").trim();
+    if (!name || !location || phone.replace(/\D/g, "").length < 7) {
+      error.textContent =
+        form.dataset.invalid || "Please check the required details.";
+      return;
+    }
+    if (!chosen.length) {
+      error.textContent = form.dataset.noService || "Please choose a service.";
+      form.querySelector<HTMLInputElement>('input[name="services"]')?.focus();
+      return;
+    }
+    error.textContent = "";
+    const message = [
+      form.dataset.greeting || "Hello Mahima Tent House",
+      "",
+      `${form.dataset.labelName}: ${name}`,
+      `${form.dataset.labelPhone}: ${phone}`,
+      `${form.dataset.labelDate}: ${data.get("date") || form.dataset.undecided}`,
+      `${form.dataset.labelLocation}: ${location}`,
+      `${form.dataset.labelServices}: ${chosen.join(", ")}`,
+      `${form.dataset.labelMessage}: ${String(data.get("message") || "").trim() || form.dataset.none}`,
+    ].join("\n");
+    window.location.assign(
+      `${form.dataset.whatsapp}?text=${encodeURIComponent(message)}`,
+    );
+  });
+</script>

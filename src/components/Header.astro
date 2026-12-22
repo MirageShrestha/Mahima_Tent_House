@@ -1,0 +1,116 @@
+---
+import { Menu, X, Phone, Tent } from "lucide-astro";
+import { business } from "../data/business";
+import type { Locale } from "../data/i18n";
+import { translations } from "../data/i18n";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = translations[locale];
+const languageHref = locale === "en" ? "/ne/" : "/";
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#home" aria-label={t.accessibility.home}>
+      <Tent size={34} stroke-width={1.3} />
+      <span>
+        MAHIMA<small>TENT HOUSE</small>
+      </span>
+    </a>
+    <button
+      class="menu-toggle"
+      aria-expanded="false"
+      aria-controls="main-nav"
+      aria-label={t.accessibility.menu}
+      data-open-label={t.accessibility.menu}
+      data-close-label={t.accessibility.closeMenu}
+    >
+      <Menu class="menu-open" />
+      <X class="menu-close" />
+    </button>
+    <nav id="main-nav" aria-label={t.accessibility.nav}>
+      {t.navigation.map(([id, label]) => (
+        <a href={`#${id}`}>{label}</a>
+      ))}
+    </nav>
+    <a
+      class="language-switch"
+      href={languageHref}
+      lang={locale === "en" ? "ne" : "en"}
+      hreflang={locale === "en" ? "ne" : "en"}
+    >
+      {t.langName}
+    </a>
+    <a class="header-phone" href={business.telephone}>
+      <Phone size={16} />
+      <span>{business.phone}</span>
+    </a>
+  </div>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const nav = document.querySelector<HTMLElement>("#main-nav");
+  const header = document.querySelector<HTMLElement>(".site-header");
+  const navLinks = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>('#main-nav a[href^="#"]'),
+  );
+  function closeMenu() {
+    toggle?.setAttribute("aria-expanded", "false");
+    toggle?.setAttribute(
+      "aria-label",
+      toggle.dataset.openLabel || "Open navigation",
+    );
+    nav?.classList.remove("is-open");
+    document.body.classList.remove("menu-open");
+  }
+  toggle?.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute(
+      "aria-label",
+      open
+        ? toggle.dataset.closeLabel || "Close navigation"
+        : toggle.dataset.openLabel || "Open navigation",
+    );
+    nav?.classList.toggle("is-open", open);
+    document.body.classList.toggle("menu-open", open);
+  });
+  nav
+    ?.querySelectorAll("a")
+    .forEach((link) => link.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeMenu();
+      if (document.activeElement && nav?.contains(document.activeElement))
+        toggle?.focus();
+    }
+  });
+
+  const syncHeader = () =>
+    header?.classList.toggle("is-scrolled", window.scrollY > 28);
+  window.addEventListener("scroll", syncHeader, { passive: true });
+  syncHeader();
+
+  const sections = navLinks
+    .map((link) => document.querySelector<HTMLElement>(link.hash))
+    .filter((section): section is HTMLElement => Boolean(section));
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      navLinks.forEach((link) => {
+        const current = link.hash === `#${visible.target.id}`;
+        link.classList.toggle("is-current", current);
+        if (current) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+    },
+    { rootMargin: "-25% 0px -62%", threshold: [0, 0.2, 0.5] },
+  );
+  sections.forEach((section) => sectionObserver.observe(section));
+</script>

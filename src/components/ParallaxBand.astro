@@ -1,0 +1,27 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+interface Props {
+  image: ImageMetadata;
+  position?: string;
+}
+const { image, position = "50% 50%" } = Astro.props;
+---
+
+<section class="parallax-band">
+  <div class="parallax-frame band-photo" data-parallax="0.38">
+    <Image
+      src={image}
+      alt=""
+      widths={[640, 1000, 1600]}
+      sizes="100vw"
+      width={image.width}
+      format="webp"
+      loading="lazy"
+      style={`object-position: ${position}`}
+    />
+  </div>
+  <div class="container band-content">
+    <slot />
+  </div>
+</section>

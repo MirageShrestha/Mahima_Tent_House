@@ -1,0 +1,214 @@
+---
+import { Image } from "astro:assets";
+import {
+  Phone,
+  MessageCircle,
+  ArrowDown,
+  ArrowUpRight,
+  Tent,
+} from "lucide-astro";
+import Header from "../components/Header.astro";
+import Services from "../components/Services.astro";
+import Gallery from "../components/Gallery.astro";
+import Contact from "../components/Contact.astro";
+import ParallaxBand from "../components/ParallaxBand.astro";
+import Motion from "../components/Motion.astro";
+import { business } from "../data/business";
+import type { Locale } from "../data/i18n";
+import { translations } from "../data/i18n";
+import { hero, founder, heritage, banquet } from "../data/photos";
+import "../styles/global.css";
+import "../styles/readability.css";
+const locale: Locale = Astro.props.locale === "ne" ? "ne" : "en";
+const t = translations[locale];
+const alternateHref = locale === "en" ? "/ne/" : "/";
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: business.name,
+  telephone: business.phone,
+  description: t.meta.description,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Kathmandu",
+    addressCountry: "NP",
+  },
+  areaServed: "Kathmandu",
+};
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <link
+      rel="alternate"
+      hreflang={locale === "en" ? "ne" : "en"}
+      href={alternateHref}
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:locale" content={locale === "ne" ? "ne_NP" : "en_US"} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Caslon+Display&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;600&display=swap"
+    />
+    <meta name="theme-color" content="#681D2B" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(schema)}
+    ></script>
+  </head>
+  <body>
+    <Motion />
+    <a href="#main-content" class="skip-link">
+      {t.accessibility.skip}
+    </a>
+    <Header locale={locale} />
+    <main id="main-content">
+      <section id="home" class="hero" aria-labelledby="hero-title">
+        <Image
+          src={hero}
+          alt={t.hero.imageAlt}
+          widths={[640, 1000, 1600]}
+          sizes="100vw"
+          width={1600}
+          format="webp"
+          loading="eager"
+          fetchpriority="high"
+          class="hero-photo"
+        />
+        <div class="hero-shade"></div>
+        <div class="container hero-content">
+          <p class="hero-business">{t.hero.business}</p>
+          <h1 id="hero-title">{t.hero.title}</h1>
+          <p class="hero-description">{t.hero.description}</p>
+          <div class="button-row">
+            <a href={business.telephone} class="button button-light">
+              <Phone size={17} />
+              {t.actions.call}
+            </a>
+            <a href={business.whatsapp} class="button button-glass">
+              <MessageCircle size={18} />
+              {t.actions.whatsapp}
+            </a>
+          </div>
+          <a class="hero-explore" href="#gallery">
+            {t.actions.explore}
+            <ArrowDown size={17} />
+          </a>
+        </div>
+      </section>
+      <div class="trust-strip">
+        <div class="container trust-inner">
+          {t.trust.map(([title, detail]) => (
+            <p>
+              <strong>{title}</strong>
+              <span>{detail}</span>
+            </p>
+          ))}
+        </div>
+      </div>
+      <Services locale={locale} />
+      <ParallaxBand image={heritage} position="50% 60%">
+        <ul class="occasions">
+          {t.contact.occasions.split(" · ").map((name) => (
+            <li>{name}</li>
+          ))}
+        </ul>
+      </ParallaxBand>
+      <Gallery locale={locale} />
+      <section
+        class="section container about-grid"
+        id="about"
+        aria-labelledby="about-title"
+      >
+        <div class="portrait-wrap">
+          <div class="parallax-frame portrait-photo" data-parallax="0.12">
+            <Image
+              src={founder}
+              alt={t.about.portraitAlt}
+              widths={[400, 650, 900]}
+              sizes="(max-width: 700px) 85vw, 40vw"
+              width={650}
+              format="webp"
+              loading="lazy"
+            />
+          </div>
+          <div class="portrait-caption">
+            <strong>
+              {locale === "ne" ? "राज कुमार श्रेष्ठ" : business.owner}
+            </strong>
+            <span>{t.about.owner}</span>
+          </div>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">{t.about.eyebrow}</p>
+          <h2 id="about-title">{t.about.title}</h2>
+          <span class="gold-rule"></span>
+          <p>{t.about.first}</p>
+          <p>{t.about.second}</p>
+          <div class="experience-note">
+            <strong>{locale === "ne" ? "३०+" : "30+"}</strong>
+            <span>{t.about.experience}</span>
+          </div>
+          <a class="text-link" href="#contact">
+            {t.actions.talk}
+            <ArrowUpRight size={18} />
+          </a>
+        </div>
+      </section>
+      <ParallaxBand image={banquet} position="50% 75%">
+        <p class="band-statement">{t.about.commitment}</p>
+      </ParallaxBand>
+      <Contact locale={locale} />
+    </main>
+    <footer>
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="#home">
+            <Tent size={32} stroke-width={1.3} />
+            <span>
+              MAHIMA<small>TENT HOUSE</small>
+            </span>
+          </a>
+          <p>{t.footer.line}</p>
+        </div>
+        <nav class="footer-nav" aria-label={t.accessibility.footerNav}>
+          {t.navigation.map(([id, label]) => (
+            <a href={`#${id}`}>{label}</a>
+          ))}
+        </nav>
+        <div class="footer-contact">
+          <a class="footer-phone" href={business.telephone}>
+            {business.phone}
+          </a>
+          <a href={business.whatsapp}>{t.actions.whatsapp}</a>
+          <span>{t.footer.location}</span>
+        </div>
+      </div>
+      <p class="container copyright">
+        © {new Date().getFullYear()} Mahima Tent House
+      </p>
+    </footer>
+    <div class="mobile-contact">
+      <a href={business.telephone}>
+        <Phone size={18} />
+        {t.actions.call}
+      </a>
+      <a href={business.whatsapp}>
+        <MessageCircle size={18} />
+        {t.actions.whatsapp}
+      </a>
+    </div>
+  </body>
+</html>

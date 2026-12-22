@@ -1,0 +1,76 @@
+---
+import { Image } from "astro:assets";
+import {
+  Tent,
+  Armchair,
+  Table,
+  Theater,
+  Flower2,
+  CookingPot,
+} from "lucide-astro";
+import { marquee } from "../data/photos";
+import type { Locale } from "../data/i18n";
+import { translations } from "../data/i18n";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = translations[locale];
+const iconNames = [
+  "tent",
+  "chair",
+  "table",
+  "stage",
+  "flower",
+  "catering",
+] as const;
+const icons = {
+  tent: Tent,
+  chair: Armchair,
+  table: Table,
+  stage: Theater,
+  flower: Flower2,
+  catering: CookingPot,
+};
+---
+
+<section
+  class="section container"
+  id="services"
+  aria-labelledby="services-title"
+>
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">{t.servicesIntro.eyebrow}</p>
+      <h2 id="services-title">{t.servicesIntro.title}</h2>
+    </div>
+    <p>{t.servicesIntro.description}</p>
+  </div>
+  <div class="services-layout">
+    <div class="parallax-frame services-photo" data-parallax="0.34">
+      <Image
+        src={marquee}
+        alt=""
+        widths={[480, 720, 960]}
+        sizes="(max-width: 1000px) 95vw, 45vw"
+        width={960}
+        format="webp"
+        loading="lazy"
+      />
+    </div>
+    <div class="services-list">
+      {t.services.map(([name, description], index) => {
+        const Icon = icons[iconNames[index]];
+        return (
+          <article class="service-item">
+            <Icon size={30} stroke-width={1.25} />
+            <div>
+              <h3>{name}</h3>
+              <p>{description}</p>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

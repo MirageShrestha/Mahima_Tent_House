@@ -1,0 +1,22 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Common generated dependencies and build output
+node_modules/
+dist/
+build/
+.next/
+.cache/
+coverage/
+.astro/
+.sites-runtime/

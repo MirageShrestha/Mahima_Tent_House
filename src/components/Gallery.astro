@@ -1,0 +1,134 @@
+---
+import { Image, getImage } from "astro:assets";
+import { ChevronLeft, ChevronRight, Expand, X } from "lucide-astro";
+import { photos } from "../data/photos";
+import type { Locale } from "../data/i18n";
+import { translations } from "../data/i18n";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = translations[locale];
+const fullImages = await Promise.all(
+  photos.map((photo) =>
+    getImage({
+      src: photo.image,
+      width: Math.min(photo.image.width, 1600),
+      format: "webp",
+    }),
+  ),
+);
+---
+
+<section
+  class="gallery-section section"
+  id="gallery"
+  aria-labelledby="gallery-title"
+>
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">{t.galleryIntro.eyebrow}</p>
+        <h2 id="gallery-title">{t.galleryIntro.title}</h2>
+      </div>
+      <p>{t.galleryIntro.description}</p>
+    </div>
+    <div class="gallery-grid">
+      {photos.map((photo, i) => {
+        const [category, title, alt] = t.gallery[i];
+        return (
+          <figure>
+            <button
+              class="gallery-image parallax-frame"
+              data-parallax="0.28"
+              data-full={fullImages[i].src}
+              data-alt={alt}
+              data-caption={title}
+              aria-label={`${t.accessibility.enlarge}: ${title}`}
+            >
+              <Image
+                src={photo.image}
+                alt={alt}
+                widths={[400, 700, 1000]}
+                sizes="(max-width: 440px) 92vw, (max-width: 900px) 60vw, 55vw"
+                width={700}
+                format="webp"
+                loading="lazy"
+              />
+              <span class="expand-icon">
+                <Expand size={18} />
+              </span>
+            </button>
+            <figcaption>
+              <span>{category}</span>
+              <h3>{title}</h3>
+            </figcaption>
+          </figure>
+        );
+      })}
+    </div>
+  </div>
+</section>
+<dialog id="photo-dialog" aria-labelledby="photo-caption">
+  <button class="dialog-close" aria-label={t.accessibility.close}>
+    <X />
+  </button>
+  <img id="enlarged-photo" src={fullImages[0].src} alt="" />
+  <div class="dialog-bar">
+    <button
+      class="dialog-step"
+      data-step="-1"
+      aria-label={t.accessibility.previous}
+    >
+      <ChevronLeft />
+    </button>
+    <p id="photo-caption" aria-live="polite"></p>
+    <button class="dialog-step" data-step="1" aria-label={t.accessibility.next}>
+      <ChevronRight />
+    </button>
+  </div>
+</dialog>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#photo-dialog");
+  const image = document.querySelector<HTMLImageElement>("#enlarged-photo");
+  const caption = document.querySelector("#photo-caption");
+  const buttons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>(".gallery-image"),
+  );
+  let current = 0;
+  const show = (index: number) => {
+    if (!image || !caption) return;
+    current = (index + buttons.length) % buttons.length;
+    const { full, alt, caption: title } = buttons[current].dataset;
+    image.src = full!;
+    image.alt = alt!;
+    caption.textContent = title!;
+  };
+  buttons.forEach((button, index) =>
+    button.addEventListener("click", () => {
+      show(index);
+      dialog?.showModal();
+      document.body.classList.add("modal-open");
+    }),
+  );
+  dialog
+    ?.querySelectorAll<HTMLButtonElement>(".dialog-step")
+    .forEach((button) =>
+      button.addEventListener("click", () =>
+        show(current + Number(button.dataset.step)),
+      ),
+    );
+  dialog?.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") show(current - 1);
+    if (event.key === "ArrowRight") show(current + 1);
+  });
+  dialog
+    ?.querySelector("button")
+    ?.addEventListener("click", () => dialog.close());
+  dialog?.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog?.addEventListener("close", () =>
+    document.body.classList.remove("modal-open"),
+  );
+</script>
