@@ -165,6 +165,8 @@ export const translations = {
       },
     },
     footer: {
+      links: "Quick links",
+      top: "Back to top",
       line: "Bringing people together, with care.",
       location: "Kathmandu, Nepal",
     },
@@ -326,6 +328,8 @@ export const translations = {
       },
     },
     footer: {
+      links: "मुख्य लिङ्कहरू",
+      top: "माथि जानुहोस्",
       line: "मानिसहरूलाई आत्मीयतासाथ एक ठाउँमा ल्याउँदै।",
       location: "काठमाडौं, नेपाल",
     },

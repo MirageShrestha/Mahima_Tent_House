@@ -1,0 +1,78 @@
+---
+import { ArrowUp, MapPin, MessageCircle, Phone, Tent } from "lucide-astro";
+import { business } from "../data/business";
+import type { Locale } from "../data/i18n";
+import { translations } from "../data/i18n";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = translations[locale];
+const label = (id: string) => t.navigation.find(([key]) => key === id)?.[1];
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#home" aria-label={t.accessibility.home}>
+        <Tent size={40} stroke-width={1.3} />
+        <span>
+          MAHIMA<small>TENT HOUSE</small>
+        </span>
+      </a>
+      <p>{t.footer.line}</p>
+      <div class="footer-actions">
+        <a class="button button-light" href={business.telephone}>
+          <Phone size={17} />
+          {t.actions.call}
+        </a>
+        <a class="button button-glass" href={business.whatsapp}>
+          <MessageCircle size={18} />
+          {t.actions.whatsapp}
+        </a>
+      </div>
+    </div>
+    <nav aria-label={t.accessibility.footerNav}>
+      <h2>{t.footer.links}</h2>
+      <ul>
+        {t.navigation.map(([id, name]) => (
+          <li>
+            <a href={`#${id}`}>{name}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div>
+      <h2>{label("services")}</h2>
+      <ul>
+        {t.services.map(([name]) => (
+          <li>
+            <a href="#services">{name}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h2>{label("contact")}</h2>
+      <ul class="footer-contact">
+        <li>
+          <Phone size={18} />
+          <a href={business.telephone}>{business.phone}</a>
+        </li>
+        <li>
+          <MapPin size={18} />
+          <span>{t.footer.location}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>
+      © {new Date().getFullYear()} {t.hero.business}
+    </p>
+    <a href="#home">
+      {t.footer.top}
+      <ArrowUp size={16} />
+    </a>
+  </div>
+</footer>
