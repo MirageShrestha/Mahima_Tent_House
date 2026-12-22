@@ -7,7 +7,7 @@ export const business = {
   telephone: "tel:+9779841254558",
   whatsapp: "https://wa.me/9779841254558",
   experience: "More than three decades",
-  headline: "Complete Tent and Event Setup Services in Kathmandu",
+  headline: "Complete Tent and Event Setup Services",
   description:
     "Tents, stages, seating, decorations and catering equipment for your next gathering. Built and personally led by Raj Kumar Shrestha, with more than three decades of hands-on experience.",
 };

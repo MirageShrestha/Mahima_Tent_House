@@ -36,7 +36,7 @@ export const translations = {
     },
     hero: {
       business: "Mahima Tent House",
-      title: "Complete Tent and Event Setup Services in Kathmandu",
+      title: "Complete Tent and Event Setup Services",
       description:
         "Thoughtful arrangements for the moments that bring us together. Backed by more than three decades of hands-on experience.",
       imageAlt:
@@ -96,14 +96,14 @@ export const translations = {
         ],
         [
           "Community events",
-          "Tents and chairs for schools, clubs, offices and sports days.",
+          "Stages, tents and seating for schools, clubs and offices.",
         ],
       ],
       alts: [
         "Gold covered chairs with red sashes around white tables in a draped tent",
         "Red and blue chairs beneath a red canopy facing a small temple",
         "White covered chairs with red bows around a blue table on a lawn",
-        "Red chairs beneath a blue and turquoise tent beside a football ground",
+        "Red and white draped stage with a gold emblem, potted plants and stage lights",
       ],
     },
     steps: {
@@ -141,9 +141,9 @@ export const translations = {
         "Buffet tables with white skirts, red trim and serving dishes beneath a decorated tent",
       ],
       [
-        "Stage & decoration",
-        "The occasion takes centre stage",
-        "Red and white draped outdoor stage with steps and a gold centrepiece",
+        "Complete setup",
+        "Space to come together",
+        "Outdoor event space arranged with red and white tables, chairs and canopies",
       ],
       [
         "Tables & seating",
@@ -161,9 +161,9 @@ export const translations = {
         "Blue stage and draped backdrop framed with red and white fabric",
       ],
       [
-        "Complete setup",
-        "Space to come together",
-        "Outdoor event space arranged with red and white tables, chairs and canopies",
+        "Stage & decoration",
+        "The occasion takes centre stage",
+        "Red and white draped outdoor stage with steps and a gold centrepiece",
       ],
     ],
     about: {
@@ -263,7 +263,7 @@ export const translations = {
     },
     hero: {
       business: "महिमा टेन्ट हाउस",
-      title: "काठमाडौंमा सम्पूर्ण टेन्ट तथा कार्यक्रम व्यवस्था सेवा",
+      title: "सम्पूर्ण टेन्ट तथा कार्यक्रम व्यवस्था सेवा",
       description:
         "मानिसहरूलाई एकसाथ ल्याउने विशेष अवसरका लागि सोचपूर्वक तयार गरिएका व्यवस्था। तीन दशकभन्दा बढीको व्यावहारिक अनुभवसहित।",
       imageAlt:
@@ -308,14 +308,14 @@ export const translations = {
         ["पार्टी", "गोलो टेबल, कभर लगाइएका कुर्सी र खुला ठाउँमा भेटघाट।"],
         [
           "सामुदायिक कार्यक्रम",
-          "विद्यालय, क्लब, कार्यालय र खेलकुद कार्यक्रमका लागि टेन्ट र कुर्सी।",
+          "विद्यालय, क्लब र कार्यालयका कार्यक्रमका लागि स्टेज, टेन्ट र बसाइ।",
         ],
       ],
       alts: [
         "सजाइएको टेन्टमा सेता टेबल वरिपरि रातो फित्ता बाँधिएका सुनौला कुर्सीहरू",
         "सानो मन्दिरअगाडि रातो टेन्टमुनि राखिएका राता र निला कुर्सीहरू",
         "चौरमा निलो टेबल वरिपरि रातो बो भएका सेता कुर्सीहरू",
-        "फुटबल मैदानछेउ निलो टेन्टमुनि राखिएका राता कुर्सीहरू",
+        "सुनौलो प्रतीक, गमला र बत्तीसहित रातो र सेतो कपडाले सजाइएको स्टेज",
       ],
     },
     steps: {
@@ -353,9 +353,9 @@ export const translations = {
         "सजाइएको टेन्टमुनि सेतो स्कर्ट, रातो किनारा र परोस्ने भाँडासहितका बुफे टेबलहरू",
       ],
       [
-        "स्टेज तथा सजावट",
-        "विशेष अवसरको मुख्य मञ्च",
-        "सिँढी र सुनौलो केन्द्र सजावटसहितको रातो र सेतो कपडाले सजाइएको बाहिरी स्टेज",
+        "सम्पूर्ण व्यवस्था",
+        "सँगै भेला हुने ठाउँ",
+        "रातो र सेतो टेबल, कुर्सी र टेन्टले सजाइएको बाहिरी कार्यक्रम स्थल",
       ],
       [
         "टेबल तथा बसाइ",
@@ -373,9 +373,9 @@ export const translations = {
         "रातो र सेतो कपडाले घेरिएको नीलो स्टेज र पर्दा",
       ],
       [
-        "सम्पूर्ण व्यवस्था",
-        "सँगै भेला हुने ठाउँ",
-        "रातो र सेतो टेबल, कुर्सी र टेन्टले सजाइएको बाहिरी कार्यक्रम स्थल",
+        "स्टेज तथा सजावट",
+        "विशेष अवसरको मुख्य मञ्च",
+        "सिँढी र सुनौलो केन्द्र सजावटसहितको रातो र सेतो कपडाले सजाइएको बाहिरी स्टेज",
       ],
     ],
     about: {
