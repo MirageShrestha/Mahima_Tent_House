@@ -88,7 +88,7 @@ export const translations = {
         ],
         [
           "Ceremonies",
-          "Shade and seating for bratabandha, puja and family rituals.",
+          "A decorated stage, shade and seating for bratabandha and puja.",
         ],
         [
           "Parties",
@@ -101,7 +101,7 @@ export const translations = {
       ],
       alts: [
         "Gold covered chairs with red sashes around white tables in a draped tent",
-        "Red and blue chairs beneath a red canopy facing a small temple",
+        "Blue and white draped stage with arched panels and red fabric trim",
         "White covered chairs with red bows around a blue table on a lawn",
         "Red and white draped stage with a gold emblem, potted plants and stage lights",
       ],
@@ -304,7 +304,7 @@ export const translations = {
       action: "योजना गर्नुहोस्",
       items: [
         ["विवाह", "पाहुनाका लागि बसाइ, सजाइएका टेबल र स्टेजको व्यवस्था।"],
-        ["समारोह", "व्रतबन्ध, पूजा र पारिवारिक अनुष्ठानका लागि छहारी र बसाइ।"],
+        ["समारोह", "व्रतबन्ध र पूजाका लागि सजाइएको स्टेज, छहारी र बसाइ।"],
         ["पार्टी", "गोलो टेबल, कभर लगाइएका कुर्सी र खुला ठाउँमा भेटघाट।"],
         [
           "सामुदायिक कार्यक्रम",
@@ -313,7 +313,7 @@ export const translations = {
       ],
       alts: [
         "सजाइएको टेन्टमा सेता टेबल वरिपरि रातो फित्ता बाँधिएका सुनौला कुर्सीहरू",
-        "सानो मन्दिरअगाडि रातो टेन्टमुनि राखिएका राता र निला कुर्सीहरू",
+        "निलो र सेतो कपडाले सजाइएको, रातो झालर भएको स्टेज",
         "चौरमा निलो टेबल वरिपरि रातो बो भएका सेता कुर्सीहरू",
         "सुनौलो प्रतीक, गमला र बत्तीसहित रातो र सेतो कपडाले सजाइएको स्टेज",
       ],

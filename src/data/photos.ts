@@ -15,7 +15,7 @@ import garden from "../../assets/images/occasions/garden-party.jpg";
 // Same order as the occasions in i18n.ts.
 export const occasionPhotos = [
   { image: reception, position: "35% 50%" },
-  { image: heritage, position: "45% 50%" },
+  { image: blueStage, position: "50% 50%" },
   { image: garden, position: "50% 60%" },
   { image: stage, position: "38% 50%" },
 ];
@@ -59,4 +59,4 @@ export const photos = [
   },
 ];
 // Additional originals are retained for future gallery updates.
-export const additionalPhotos = [canopy];
+export const additionalPhotos = [canopy, heritage];
