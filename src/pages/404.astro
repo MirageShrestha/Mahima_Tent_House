@@ -1,0 +1,37 @@
+---
+import { translations } from "../data/i18n";
+import "../styles/global.css";
+const { en, ne } = translations;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found | Mahima Tent House</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Caslon+Display&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;600&display=swap"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="not-found">
+    <main class="container">
+      <h1>{en.notFound.title}</h1>
+      <p>{en.notFound.text}</p>
+      <p lang="ne">{ne.notFound.text}</p>
+      <div class="button-row">
+        <a class="button button-primary" href="/">
+          {en.notFound.home}
+        </a>
+        <a class="button button-outline" href="/ne/" lang="ne">
+          {ne.notFound.home}
+        </a>
+      </div>
+    </main>
+  </body>
+</html>

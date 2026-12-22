@@ -1,0 +1,25 @@
+---
+import type { Locale } from "../data/i18n";
+import { translations } from "../data/i18n";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = translations[locale];
+const number = new Intl.NumberFormat(
+  locale === "ne" ? "ne-NP-u-nu-deva" : "en",
+);
+---
+
+<section class="section container steps" aria-labelledby="steps-title">
+  <h2 id="steps-title">{t.steps.title}</h2>
+  <ol>
+    {t.steps.items.map(([name, description], i) => (
+      <li>
+        <span aria-hidden="true">{number.format(i + 1)}</span>
+        <h3>{name}</h3>
+        <p>{description}</p>
+      </li>
+    ))}
+  </ol>
+</section>

@@ -75,6 +75,58 @@ export const translations = {
         "Serving equipment and buffet essentials for an organised event.",
       ],
     ],
+    occasions: {
+      title: "What are you planning?",
+      description:
+        "Choose an occasion and we’ll add it to your inquiry, ready to send on WhatsApp.",
+      action: "Plan this event",
+      items: [
+        [
+          "Weddings",
+          "Covered seating, dressed tables and a stage for the day itself.",
+        ],
+        [
+          "Ceremonies",
+          "Shade and seating for bratabandha, puja and family rituals.",
+        ],
+        [
+          "Parties",
+          "Round tables, covered chairs and room to gather outdoors.",
+        ],
+        [
+          "Community events",
+          "Tents and chairs for schools, clubs, offices and sports days.",
+        ],
+      ],
+      alts: [
+        "Gold covered chairs with red sashes around white tables in a draped tent",
+        "Red and blue chairs beneath a red canopy facing a small temple",
+        "White covered chairs with red bows around a blue table on a lawn",
+        "Red chairs beneath a blue and turquoise tent beside a football ground",
+      ],
+    },
+    steps: {
+      title: "From first call to event day",
+      items: [
+        [
+          "Tell us the details",
+          "Share the date, the place and how many guests you expect, by phone or WhatsApp.",
+        ],
+        [
+          "Agree the setup",
+          "We talk through tents, seating, tables, stage and decoration, and what suits your space.",
+        ],
+        [
+          "We get it ready",
+          "The arrangements are set up at your venue, ready for your guests.",
+        ],
+      ],
+    },
+    notFound: {
+      title: "This page isn’t here",
+      text: "The link may be old or mistyped. The home page has everything we offer.",
+      home: "Go to the home page",
+    },
     galleryIntro: {
       eyebrow: "Our work",
       title: "Real spaces. Ready to celebrate.",
@@ -131,13 +183,15 @@ export const translations = {
       description:
         "Have a date in mind, or just getting started? Call us or send a few details on WhatsApp to discuss what you need.",
       location: "Kathmandu, Nepal",
-      occasions: "Weddings · Ceremonies · Parties · Community events",
       formTitle: "A few details to get started",
       formIntro:
         "This opens a prepared message in WhatsApp. You can review it before sending.",
       name: "Your name",
       phone: "Phone number",
       date: "Event date",
+      occasion: "Type of event",
+      choose: "Choose one",
+      other: "Something else",
       eventLocation: "Event location",
       required: "required",
       optional: "optional",
@@ -158,6 +212,7 @@ export const translations = {
         phone: "Phone",
         date: "Event date",
         location: "Event location",
+        occasion: "Event",
         services: "Services",
         message: "Message",
         undecided: "To be decided",
@@ -239,6 +294,49 @@ export const translations = {
         "व्यवस्थित कार्यक्रमका लागि बुफे तथा खाना परोस्ने आवश्यक सामग्री।",
       ],
     ],
+    occasions: {
+      title: "तपाईंको योजना के छ?",
+      description:
+        "अवसर छान्नुहोस्। हामी त्यसलाई व्हाट्सएपमा पठाउन तयार तपाईंको सन्देशमा राखिदिन्छौँ।",
+      action: "योजना गर्नुहोस्",
+      items: [
+        ["विवाह", "पाहुनाका लागि बसाइ, सजाइएका टेबल र स्टेजको व्यवस्था।"],
+        ["समारोह", "व्रतबन्ध, पूजा र पारिवारिक अनुष्ठानका लागि छहारी र बसाइ।"],
+        ["पार्टी", "गोलो टेबल, कभर लगाइएका कुर्सी र खुला ठाउँमा भेटघाट।"],
+        [
+          "सामुदायिक कार्यक्रम",
+          "विद्यालय, क्लब, कार्यालय र खेलकुद कार्यक्रमका लागि टेन्ट र कुर्सी।",
+        ],
+      ],
+      alts: [
+        "सजाइएको टेन्टमा सेता टेबल वरिपरि रातो फित्ता बाँधिएका सुनौला कुर्सीहरू",
+        "सानो मन्दिरअगाडि रातो टेन्टमुनि राखिएका राता र निला कुर्सीहरू",
+        "चौरमा निलो टेबल वरिपरि रातो बो भएका सेता कुर्सीहरू",
+        "फुटबल मैदानछेउ निलो टेन्टमुनि राखिएका राता कुर्सीहरू",
+      ],
+    },
+    steps: {
+      title: "पहिलो कुराकानीदेखि कार्यक्रमको दिनसम्म",
+      items: [
+        [
+          "विवरण बताउनुहोस्",
+          "मिति, स्थान र अनुमानित पाहुना सङ्ख्या फोन वा व्हाट्सएपमा बताउनुहोस्।",
+        ],
+        [
+          "व्यवस्था तय गरौँ",
+          "टेन्ट, बसाइ, टेबल, स्टेज र सजावटबारे कुरा गरेर ठाउँअनुसार मिलाउँछौँ।",
+        ],
+        [
+          "हामी तयार गर्छौँ",
+          "पाहुना आउनुअघि नै तपाईंको स्थानमा सबै व्यवस्था मिलाइन्छ।",
+        ],
+      ],
+    },
+    notFound: {
+      title: "यो पृष्ठ भेटिएन",
+      text: "लिङ्क पुरानो वा गलत हुन सक्छ। हाम्रा सबै सेवा गृहपृष्ठमा छन्।",
+      home: "गृहपृष्ठमा जानुहोस्",
+    },
     galleryIntro: {
       eyebrow: "हाम्रो काम",
       title: "वास्तविक ठाउँ, उत्सवका लागि तयार।",
@@ -295,13 +393,15 @@ export const translations = {
       description:
         "मिति तय भइसकेको छ वा भर्खर योजना सुरु गर्दै हुनुहुन्छ? आवश्यकताबारे कुरा गर्न फोन गर्नुहोस् वा व्हाट्सएपमा केही विवरण पठाउनुहोस्।",
       location: "काठमाडौं, नेपाल",
-      occasions: "विवाह · समारोह · पार्टी · सामुदायिक कार्यक्रम",
       formTitle: "सुरु गर्न केही विवरण",
       formIntro:
         "यसले व्हाट्सएपमा तयार सन्देश खोल्छ। पठाउनुअघि तपाईंले सन्देश जाँच गर्न सक्नुहुन्छ।",
       name: "तपाईंको नाम",
       phone: "फोन नम्बर",
       date: "कार्यक्रमको मिति",
+      occasion: "कार्यक्रमको प्रकार",
+      choose: "एउटा छान्नुहोस्",
+      other: "अन्य",
       eventLocation: "कार्यक्रम स्थान",
       required: "आवश्यक",
       optional: "वैकल्पिक",
@@ -321,6 +421,7 @@ export const translations = {
         phone: "फोन",
         date: "कार्यक्रम मिति",
         location: "कार्यक्रम स्थान",
+        occasion: "कार्यक्रम",
         services: "सेवाहरू",
         message: "सन्देश",
         undecided: "तय हुन बाँकी",

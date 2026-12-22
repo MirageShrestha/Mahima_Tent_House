@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mahima-tent-house.mirageshrestha7.workers.dev/sitemap.xml

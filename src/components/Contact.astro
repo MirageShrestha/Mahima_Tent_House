@@ -47,6 +47,7 @@ const t = translations[locale];
       data-greeting={t.contact.whatsappGreeting}
       data-label-name={t.contact.fields.name}
       data-label-phone={t.contact.fields.phone}
+      data-label-occasion={t.contact.fields.occasion}
       data-label-date={t.contact.fields.date}
       data-label-location={t.contact.fields.location}
       data-label-services={t.contact.fields.services}
@@ -72,6 +73,16 @@ const t = translations[locale];
             title={t.contact.invalid}
             maxlength="25"
           />
+        </label>
+        <label class="form-wide">
+          {t.contact.occasion} <span>({t.contact.optional})</span>
+          <select name="occasion">
+            <option value="">{t.contact.choose}</option>
+            {t.occasions.items.map(([name]) => (
+              <option value={name}>{name}</option>
+            ))}
+            <option value={t.contact.other}>{t.contact.other}</option>
+          </select>
         </label>
         <label>
           {t.contact.date} <span>({t.contact.optional})</span>
@@ -117,6 +128,22 @@ const t = translations[locale];
 </section>
 <script>
   const form = document.querySelector<HTMLFormElement>("#inquiry-form");
+  // Event dates cannot be in the past; use the visitor's own calendar day.
+  const date = form?.querySelector<HTMLInputElement>('input[name="date"]');
+  if (date) {
+    const now = new Date();
+    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+    date.min = now.toISOString().slice(0, 10);
+  }
+  // An occasion card fills in the event type on its way to the form.
+  document
+    .querySelectorAll<HTMLAnchorElement>("[data-occasion]")
+    .forEach((card) =>
+      card.addEventListener("click", () => {
+        const select = form?.querySelector<HTMLSelectElement>("select");
+        if (select) select.value = card.dataset.occasion!;
+      }),
+    );
   form?.addEventListener("submit", (event) => {
     event.preventDefault();
     const data = new FormData(form);
@@ -141,6 +168,7 @@ const t = translations[locale];
       "",
       `${form.dataset.labelName}: ${name}`,
       `${form.dataset.labelPhone}: ${phone}`,
+      `${form.dataset.labelOccasion}: ${data.get("occasion") || form.dataset.undecided}`,
       `${form.dataset.labelDate}: ${data.get("date") || form.dataset.undecided}`,
       `${form.dataset.labelLocation}: ${location}`,
       `${form.dataset.labelServices}: ${chosen.join(", ")}`,

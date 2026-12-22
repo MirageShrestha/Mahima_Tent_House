@@ -1,0 +1,44 @@
+---
+import { Image } from "astro:assets";
+import { ArrowRight } from "lucide-astro";
+import { occasionPhotos } from "../data/photos";
+import type { Locale } from "../data/i18n";
+import { translations } from "../data/i18n";
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = translations[locale];
+---
+
+<section class="section occasions" aria-labelledby="occasions-title">
+  <div class="container">
+    <div class="section-heading">
+      <h2 id="occasions-title">{t.occasions.title}</h2>
+      <p>{t.occasions.description}</p>
+    </div>
+    <div class="occasion-grid">
+      {t.occasions.items.map(([name, description], i) => (
+        <a class="occasion-card" href="#contact" data-occasion={name}>
+          <div class="parallax-frame" data-parallax="0.12">
+            <Image
+              src={occasionPhotos[i].image}
+              alt={t.occasions.alts[i]}
+              width={Math.min(occasionPhotos[i].image.width, 720)}
+              format="webp"
+              quality={88}
+              loading="lazy"
+              style={`object-position: ${occasionPhotos[i].position}`}
+            />
+          </div>
+          <h3>{name}</h3>
+          <p>{description}</p>
+          <span class="occasion-action">
+            {t.occasions.action}
+            <ArrowRight size={17} />
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

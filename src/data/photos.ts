@@ -10,7 +10,17 @@ import marquee from "../../assets/images/gallery/1789373886969.jpg";
 import blueStage from "../../assets/images/gallery/1789373886985.jpg";
 import outdoor from "../../assets/images/gallery/1789373886996.jpg";
 import founder from "../../assets/images/about/founder.png";
-export { hero, founder, heritage, banquet, marquee };
+import reception from "../../assets/images/occasions/reception-gold-chairs.jpg";
+import garden from "../../assets/images/occasions/garden-party.jpg";
+import sportsGround from "../../assets/images/occasions/sports-ground-tent.jpg";
+// Same order as the occasions in i18n.ts.
+export const occasionPhotos = [
+  { image: reception, position: "35% 50%" },
+  { image: heritage, position: "45% 50%" },
+  { image: garden, position: "50% 60%" },
+  { image: sportsGround, position: "72% 50%" },
+];
+export { hero, founder, banquet, marquee };
 export const photos = [
   {
     image: buffet,

@@ -1,9 +1,11 @@
 ---
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import { Phone, MessageCircle, ArrowDown, ArrowUpRight } from "lucide-astro";
 import Header from "../components/Header.astro";
 import Services from "../components/Services.astro";
 import Gallery from "../components/Gallery.astro";
+import Occasions from "../components/Occasions.astro";
+import Steps from "../components/Steps.astro";
 import Footer from "../components/Footer.astro";
 import Contact from "../components/Contact.astro";
 import ParallaxBand from "../components/ParallaxBand.astro";
@@ -11,16 +13,26 @@ import Motion from "../components/Motion.astro";
 import { business } from "../data/business";
 import type { Locale } from "../data/i18n";
 import { translations } from "../data/i18n";
-import { hero, founder, heritage, banquet } from "../data/photos";
+import { hero, founder, banquet } from "../data/photos";
 import "../styles/global.css";
 import "../styles/readability.css";
 const locale: Locale = Astro.props.locale === "ne" ? "ne" : "en";
 const t = translations[locale];
 const alternateHref = locale === "en" ? "/ne/" : "/";
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const shareImage = await getImage({
+  src: hero,
+  width: 1200,
+  height: 630,
+  fit: "cover",
+  format: "jpg",
+});
 const schema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: business.name,
+  url: absolute(locale === "en" ? "/" : "/ne/"),
+  image: absolute(shareImage.src),
   telephone: business.phone,
   description: t.meta.description,
   address: {
@@ -42,8 +54,18 @@ const schema = {
     <link
       rel="alternate"
       hreflang={locale === "en" ? "ne" : "en"}
-      href={alternateHref}
+      href={absolute(alternateHref)}
     />
+    <link rel="canonical" href={absolute(locale === "en" ? "/" : "/ne/")} />
+    <meta
+      property="og:url"
+      content={absolute(locale === "en" ? "/" : "/ne/")}
+    />
+    <meta property="og:image" content={absolute(shareImage.src)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.hero.imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={business.name} />
     <meta property="og:title" content={t.meta.title} />
@@ -114,14 +136,11 @@ const schema = {
         </div>
       </div>
       <Services locale={locale} />
-      <ParallaxBand image={heritage} position="50% 60%">
-        <ul class="occasions">
-          {t.contact.occasions.split(" · ").map((name) => (
-            <li>{name}</li>
-          ))}
-        </ul>
-      </ParallaxBand>
+      <Occasions locale={locale} />
       <Gallery locale={locale} />
+      <ParallaxBand image={banquet} position="50% 75%">
+        <p class="band-statement">{t.about.commitment}</p>
+      </ParallaxBand>
       <section
         class="section container about-grid"
         id="about"
@@ -162,9 +181,7 @@ const schema = {
           </a>
         </div>
       </section>
-      <ParallaxBand image={banquet} position="50% 75%">
-        <p class="band-statement">{t.about.commitment}</p>
-      </ParallaxBand>
+      <Steps locale={locale} />
       <Contact locale={locale} />
     </main>
     <Footer locale={locale} />
